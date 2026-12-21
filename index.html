@@ -110,6 +110,7 @@
 
     /* Hero Banner */
     .hero {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -120,6 +121,32 @@
       border: 1px solid rgba(255, 255, 255, 0.1);
       margin-bottom: 28px;
       flex-wrap: wrap;
+    }
+
+    /* Corner Share Button */
+    .share-corner-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(15, 14, 26, 0.6);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s;
+    }
+
+    .share-corner-btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.3);
     }
 
     .hero-text {
@@ -313,6 +340,7 @@
   <main class="container">
     <!-- Hero Banner -->
     <section class="hero">
+      <button id="shareBtn" class="share-corner-btn" onclick="shareSite()">🔗 Share</button>
       <div class="hero-text">
         <span class="badge">● LIVE ON MY ARCADE</span>
         <h1>Welcome to My Arcade</h1>
@@ -408,6 +436,27 @@
       document.querySelectorAll('.pill').forEach(btn => btn.classList.remove('active'));
       if (el) el.classList.add('active');
       applyFilters();
+    }
+
+    // Share Website Function
+    function shareSite() {
+      const url = window.location.href;
+      const btn = document.getElementById('shareBtn');
+
+      if (navigator.share) {
+        navigator.share({
+          title: 'Neon Arcade — My Arcade',
+          text: 'Apne pasandida browser games turant khelein — bina kisi download ke!',
+          url: url
+        }).catch(() => {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          btn.textContent = '✅ Copied!';
+          setTimeout(() => { btn.textContent = '🔗 Share'; }, 2000);
+        });
+      } else {
+        prompt('Link copy karein:', url);
+      }
     }
 
     // Right-click disable
