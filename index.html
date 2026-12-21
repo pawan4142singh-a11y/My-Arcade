@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Neon Arcade — Game Hub</title>
+  <title>Neon Arcade — My Arcade</title>
   <style>
     :root {
       --bg: #0f0e1a;
       --surface: #181728;
       --surface-2: #222038;
-      --text: #ffffff;
-      --muted: #a1a1bd;
-      --cyan: #22e6f5;
-      --purple: #b84dff;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --purple: #a855f7;
       --green: #22c55e;
       --gold: #facc15;
       --grad: linear-gradient(90deg, var(--cyan), var(--purple));
@@ -25,63 +25,50 @@
     }
 
     body {
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-      background: radial-gradient(circle at top right, #231942 0%, var(--bg) 48%);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #231942, var(--bg) 50%);
       color: var(--text);
       min-height: 100vh;
     }
 
     a {
-      text-decoration: none;
       color: inherit;
+      text-decoration: none;
     }
 
     /* Top Navbar */
     .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 14px 24px;
-      background: rgba(18, 17, 32, 0.9);
+      gap: 12px;
+      padding: 14px 20px;
+      background: rgba(15, 14, 26, 0.85);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      backdrop-filter: blur(10px);
+      flex-wrap: wrap;
     }
 
     .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 900;
-      font-size: 1.2rem;
+      font-size: 1.3rem;
+      font-weight: 800;
       letter-spacing: 0.5px;
       background: var(--grad);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .nav-links {
-      display: flex;
-      gap: 20px;
-      color: var(--muted);
-      font-size: 0.95rem;
-      font-weight: 500;
-    }
-
-    .nav-links a:hover {
-      color: #fff;
-    }
-
     .search-box {
       flex: 1;
-      max-width: 340px;
+      max-width: 360px;
+      min-width: 180px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
       background: var(--surface);
-      border: 1px solid rgba(184, 77, 255, 0.45);
-      border-radius: 12px;
-      padding: 8px 14px;
       color: var(--text);
       font-size: 0.9rem;
       outline: none;
@@ -89,203 +76,94 @@
 
     .search-box:focus {
       border-color: var(--cyan);
-      box-shadow: 0 0 12px rgba(34, 230, 245, 0.25);
-    }
-
-    .user-area {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 0.85rem;
-    }
-
-    .coins {
-      background: var(--surface);
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(250, 204, 21, 0.35);
-      color: var(--gold);
-      font-weight: 700;
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.3);
     }
 
     .btn-neon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: 10px;
+      border: none;
       background: var(--grad);
       color: #090814;
       font-weight: 800;
-      padding: 9px 18px;
-      border-radius: 10px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 0 18px rgba(34, 230, 245, 0.35);
-      transition: transform 0.2s, box-shadow 0.2s;
-      border: none;
+      font-size: 0.9rem;
       cursor: pointer;
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
     }
 
     .btn-neon:hover {
       transform: translateY(-2px);
-      box-shadow: 0 0 24px rgba(184, 77, 255, 0.5);
+      box-shadow: 0 0 24px rgba(168, 85, 247, 0.55);
     }
 
-    /* Main Layout */
-    .layout {
-      display: grid;
-      grid-template-columns: 230px 1fr;
-      gap: 24px;
-      padding: 24px;
-      max-width: 1400px;
+    /* Main Container */
+    .container {
+      max-width: 1120px;
       margin: 0 auto;
-    }
-
-    /* Sidebar */
-    .sidebar {
-      background: var(--surface);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 18px;
-      padding: 18px 14px;
-      height: fit-content;
-    }
-
-    .sidebar-title {
-      font-size: 0.72rem;
-      letter-spacing: 1px;
-      color: var(--muted);
-      margin-bottom: 12px;
-      padding-left: 10px;
-      font-weight: 700;
-    }
-
-    .cat-btn {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 12px;
-      margin-bottom: 6px;
-      border-radius: 12px;
-      background: transparent;
-      border: 1px solid transparent;
-      color: #d7d7eb;
-      font-size: 0.92rem;
-      cursor: pointer;
-      transition: all 0.2s;
-      text-align: left;
-    }
-
-    .cat-btn:hover {
-      background: var(--surface-2);
-    }
-
-    .cat-btn.active {
-      background: rgba(34, 230, 245, 0.1);
-      border: 1px solid var(--cyan);
-      box-shadow: 0 0 14px rgba(34, 230, 245, 0.2);
-      color: #fff;
-      font-weight: 700;
-    }
-
-    .sidebar-box {
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .progress-bar {
-      height: 7px;
-      background: #2b2944;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 8px;
-    }
-
-    .progress-fill {
-      width: 75%;
-      height: 100%;
-      background: var(--grad);
+      padding: 24px 18px 48px;
     }
 
     /* Hero Banner */
     .hero {
-      position: relative;
-      border-radius: 22px;
-      padding: 34px;
-      background:
-        linear-gradient(90deg, rgba(16, 14, 30, 0.95) 45%, rgba(16, 14, 30, 0.35) 100%),
-        radial-gradient(circle at 80% 35%, #5b21b6 0%, #1e1b4b 45%, #0f172a 100%);
-      border: 1px solid rgba(184, 77, 255, 0.55);
-      box-shadow: 0 0 30px rgba(184, 77, 255, 0.18);
-      overflow: hidden;
-      margin-bottom: 28px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 20px;
+      padding: 28px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.14), rgba(168, 85, 247, 0.18));
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 28px;
+      flex-wrap: wrap;
     }
 
-    .hero-content {
-      max-width: 560px;
-      z-index: 2;
+    .hero-text {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      margin-bottom: 10px;
     }
 
     .hero h1 {
       font-size: 2rem;
-      font-weight: 900;
-      margin-bottom: 12px;
-      letter-spacing: 0.3px;
-    }
-
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 20px;
-      font-size: 0.82rem;
-    }
-
-    .badge {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 5px 12px;
-      border-radius: 999px;
-      color: #e6e6f5;
-    }
-
-    .badge.live {
-      color: #4ade80;
-      border-color: rgba(74, 222, 128, 0.4);
-      background: rgba(34, 197, 94, 0.12);
-      font-weight: 700;
+      margin-bottom: 8px;
     }
 
     .hero p {
       color: var(--muted);
       line-height: 1.5;
-      margin-top: 16px;
-      font-size: 0.95rem;
+      margin-bottom: 16px;
+      max-width: 520px;
     }
 
-    .hero-art {
-      font-size: 5rem;
-      filter: drop-shadow(0 0 28px rgba(34, 230, 245, 0.55));
-      user-select: none;
-    }
-
-    /* Section Header */
+    /* Filter Header */
     .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
     }
 
     .section-head h2 {
-      font-size: 1.15rem;
-      letter-spacing: 0.5px;
+      font-size: 1.2rem;
+      letter-spacing: 0.3px;
     }
 
     .pills {
@@ -295,17 +173,19 @@
     }
 
     .pill {
-      padding: 6px 14px;
+      padding: 7px 14px;
       border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
       background: var(--surface);
-      border: 1px solid rgba(255, 255, 255, 0.1);
       color: var(--muted);
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       cursor: pointer;
+      transition: all 0.2s;
     }
 
-    .pill.active {
-      background: rgba(184, 77, 255, 0.22);
+    .pill.active,
+    .pill:hover {
+      background: rgba(168, 85, 247, 0.22);
       border-color: var(--purple);
       color: #fff;
       font-weight: 600;
@@ -319,74 +199,62 @@
     }
 
     .card {
-      background: var(--surface);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 18px;
-      overflow: hidden;
-      transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s;
       display: flex;
       flex-direction: column;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
     }
 
     .card:hover {
       transform: translateY(-5px);
       border-color: var(--cyan);
-      box-shadow: 0 0 24px rgba(34, 230, 245, 0.22);
+      box-shadow: 0 10px 26px rgba(34, 211, 238, 0.2);
     }
 
     .thumb {
-      height: 145px;
+      height: 150px;
       display: flex;
       align-items: center;
       justify-content: center;
+      font-size: 3.2rem;
       position: relative;
-      font-size: 3.4rem;
     }
 
-    .thumb.blocks {
-      background: linear-gradient(135deg, #1d4ed8, #7e22ce, #0891b2);
+    .thumb-blocks {
+      background: linear-gradient(135deg, #10b981, #065f46);
     }
 
-    .thumb.farm {
-      background: linear-gradient(135deg, #15803d, #65a30d, #ca8a04);
+    .thumb-farm {
+      background: linear-gradient(135deg, #f59e0b, #78350f);
     }
 
-    .thumb.soon {
-      background: linear-gradient(135deg, #1e293b, #312e81);
-    }
-
-    .play-overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(10, 10, 24, 0.45);
-      opacity: 0;
-      transition: opacity 0.2s;
-    }
-
-    .card:hover .play-overlay {
-      opacity: 1;
+    .thumb-soon {
+      background: linear-gradient(135deg, #334155, #1e1b4b);
+      opacity: 0.8;
     }
 
     .card-body {
-      padding: 14px 16px 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
     }
 
     .card-title {
-      font-weight: 800;
-      font-size: 1rem;
-      margin-bottom: 6px;
-      text-transform: uppercase;
+      font-size: 1.15rem;
+      font-weight: 700;
     }
 
     .card-meta {
-      font-size: 0.82rem;
-      color: var(--muted);
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
     }
 
     .rating {
@@ -394,155 +262,140 @@
       font-weight: 700;
     }
 
-    /* Mobile Responsive */
-    @media (max-width: 860px) {
-      .layout {
-        grid-template-columns: 1fr;
-        padding: 14px;
-      }
-      .nav-links, .coins {
-        display: none;
-      }
-      .hero {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 24px;
-      }
-      .hero h1 {
-        font-size: 1.5rem;
-      }
-      .hero-art {
-        display: none;
-      }
+    .play-label {
+      margin-top: 8px;
+      text-align: center;
+      padding: 8px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.55rem; }
+      .hero { padding: 20px; }
+      .search-box { max-width: 100%; order: 3; width: 100%; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Navbar -->
+  <!-- Top Navbar -->
   <header class="navbar">
-    <div class="logo">🎮 NEON ARCADE</div>
-    <nav class="nav-links">
-      <a href="#">Explore</a>
-      <a href="#">Tournaments</a>
-      <a href="#">Leaderboards</a>
-    </nav>
-    <input class="search-box" id="searchInput" type="text" placeholder="Search games..." onkeyup="filterGames()" />
-    <div class="user-area">
-      <span class="coins">🪙 2,450</span>
-      <a class="btn-neon" href="tiny-farm/index.html">PLAY NOW</a>
-    </div>
+    <div class="logo">⚡ NEON ARCADE</div>
+    <input
+      type="text"
+      id="searchInput"
+      class="search-box"
+      placeholder="Search games..."
+      oninput="filterGames()"
+    />
+    <a href="tiny-farm/index.html" class="btn-neon">▶ Play Now</a>
   </header>
 
-  <div class="layout">
-    <!-- Sidebar -->
-    <aside class="sidebar">
-      <div class="sidebar-title">GAME CATEGORIES</div>
-      <button class="cat-btn active" onclick="filterCategory('all', this)">🔥 Popular Now</button>
-      <button class="cat-btn" onclick="filterCategory('puzzle', this)">🧩 Casual &amp; Puzzle</button>
-      <button class="cat-btn" onclick="filterCategory('farm', this)">🚜 Farm &amp; Tycoon</button>
-      <button class="cat-btn" onclick="filterCategory('soon', this)">✨ Coming Soon</button>
-
-      <div class="sidebar-box">
-        <strong>DAILY QUESTS</strong><br />
-        <span>3/4 Complete</span>
-        <div class="progress-bar"><div class="progress-fill"></div></div>
-      </div>
-    </aside>
-
-    <!-- Main Content -->
-    <main>
-      <!-- Hero Banner -->
-      <section class="hero">
-        <div class="hero-content">
-          <h1>TINY FARM: NEON VALLEY</h1>
-          <div class="badges">
-            <span class="badge"><span class="rating">★ 4.9</span> (Featured)</span>
-            <span class="badge">Farming • Casual • Strategy</span>
-            <span class="badge live">⚡ LIVE NOW</span>
-          </div>
-          <a class="btn-neon" href="tiny-farm/index.html">PLAY NOW ▶</a>
-          <p>Apna khud ka farm banayein, crops ugayein, aur harvesting karke apne arcade coins badhayein!</p>
-        </div>
-        <div class="hero-art">🌾🚜</div>
-      </section>
-
-      <!-- Games Section -->
-      <div class="section-head">
-        <h2>🧩 ARCADE FAVORITES</h2>
-        <div class="pills">
-          <button class="pill active" onclick="filterCategory('all', this)">All</button>
-          <button class="pill" onclick="filterCategory('puzzle', this)">Puzzle</button>
-          <button class="pill" onclick="filterCategory('farm', this)">Farming</button>
+  <main class="container">
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div class="hero-text">
+        <span class="badge">● LIVE ON MY ARCADE</span>
+        <h1>Welcome to My Arcade</h1>
+        <p>Apne pasandida browser games turant khelein — bina kisi download ke.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="bloom-block/index.html" class="btn-neon">🌸 Play Bloom Blocks</a>
+          <a href="tiny-farm/index.html" class="btn-neon">🌾 Play Tiny Farm</a>
         </div>
       </div>
+    </section>
 
-      <div class="grid" id="gamesGrid">
-        <!-- Bloom Blocks -->
-        <a class="card" href="bloom-block/index.html" data-category="puzzle" data-name="bloom blocks puzzle">
-          <div class="thumb blocks">
-            🟦🟨
-            <div class="play-overlay">
-              <span class="btn-neon">PLAY NOW ▶</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <div class="card-title">Bloom Blocks</div>
-            <div class="card-meta">
-              <span>Puzzle • Live</span>
-              <span class="rating">★ 4.8</span>
-            </div>
-          </div>
-        </a>
+    <!-- Category Filter -->
+    <div class="section-head">
+      <h2>🎮 Arcade Favorites</h2>
+      <div class="pills">
+        <button class="pill active" onclick="filterCategory('all', this)">All</button>
+        <button class="pill" onclick="filterCategory('puzzle', this)">Puzzle</button>
+        <button class="pill" onclick="filterCategory('farm', this)">Farm</button>
+        <button class="pill" onclick="filterCategory('soon', this)">Coming Soon</button>
+      </div>
+    </div>
 
-        <!-- Tiny Farm -->
-        <a class="card" href="tiny-farm/index.html" data-category="farm" data-name="tiny farm tycoon farming">
-          <div class="thumb farm">
-            🌻🥕
-            <div class="play-overlay">
-              <span class="btn-neon">PLAY NOW ▶</span>
-            </div>
+    <!-- Games Grid -->
+    <section class="grid" id="gamesGrid">
+      <!-- Bloom Blocks (Exact folder: bloom-block) -->
+      <a class="card" href="bloom-block/index.html" data-category="puzzle" data-name="bloom blocks block puzzle">
+        <div class="thumb thumb-blocks">🌸</div>
+        <div class="card-body">
+          <div class="card-title">Bloom Blocks</div>
+          <div class="card-meta">
+            <span>Puzzle • Live</span>
+            <span class="rating">★ 4.8</span>
           </div>
-          <div class="card-body">
-            <div class="card-title">Tiny Farm</div>
-            <div class="card-meta">
-              <span>Farm • Live</span>
-              <span class="rating">★ 4.9</span>
-            </div>
-          </div>
-        </a>
+          <div class="play-label">PLAY NOW →</div>
+        </div>
+      </a>
 
-        <!-- Coming Soon Card -->
-        <div class="card" data-category="soon" data-name="hexagon maze runner">
-          <div class="thumb soon">⬡⚡</div>
-          <div class="card-body">
-            <div class="card-title">Hexagon Runner</div>
-            <div class="card-meta">
-              <span>Coming Soon</span>
-              <span>🔒</span>
-            </div>
+      <!-- Tiny Farm (Exact folder: tiny-farm) -->
+      <a class="card" href="tiny-farm/index.html" data-category="farm" data-name="tiny farm farming casual">
+        <div class="thumb thumb-farm">🌾</div>
+        <div class="card-body">
+          <div class="card-title">Tiny Farm</div>
+          <div class="card-meta">
+            <span>Farm • Live</span>
+            <span class="rating">★ 4.9</span>
           </div>
+          <div class="play-label">PLAY NOW →</div>
+        </div>
+      </a>
+
+      <!-- Coming Soon Slot -->
+      <div class="card" data-category="soon" data-name="coming soon new game">
+        <div class="thumb thumb-soon">🕹️</div>
+        <div class="card-body">
+          <div class="card-title">More Games Soon</div>
+          <div class="card-meta">
+            <span>Arcade • Upcoming</span>
+            <span>⏳</span>
+          </div>
+          <div class="play-label" style="color: var(--muted);">STAY TUNED</div>
         </div>
       </div>
-    </main>
-  </div>
+    </section>
+
+    <footer>My Arcade • Hosted on GitHub Pages</footer>
+  </main>
 
   <script>
-    function filterGames() {
-      const q = document.getElementById('searchInput').value.toLowerCase();
-      document.querySelectorAll('#gamesGrid .card').forEach(card => {
+    let currentCategory = 'all';
+
+    function applyFilters() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const cards = document.querySelectorAll('#gamesGrid .card');
+      cards.forEach(card => {
         const name = card.getAttribute('data-name') || '';
-        card.style.display = name.includes(q) ? 'flex' : 'none';
+        const cat = card.getAttribute('data-category') || '';
+        const matchSearch = name.includes(q);
+        const matchCat = currentCategory === 'all' || cat === currentCategory;
+        card.style.display = (matchSearch && matchCat) ? 'flex' : 'none';
       });
     }
 
+    function filterGames() {
+      applyFilters();
+    }
+
     function filterCategory(cat, el) {
-      document.querySelectorAll('.cat-btn, .pill').forEach(b => b.classList.remove('active'));
+      currentCategory = cat;
+      document.querySelectorAll('.pill').forEach(btn => btn.classList.remove('active'));
       if (el) el.classList.add('active');
-      document.querySelectorAll('#gamesGrid .card').forEach(card => {
-        const cardCat = card.getAttribute('data-category');
-        card.style.display = (cat === 'all' || cardCat === cat) ? 'flex' : 'none';
-      });
+      applyFilters();
     }
   </script>
 </body>
