@@ -221,6 +221,14 @@
       justify-content: center;
       font-size: 3.2rem;
       position: relative;
+      overflow: hidden;
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .thumb-blocks {
@@ -331,7 +339,9 @@
     <section class="grid" id="gamesGrid">
       <!-- Bloom Blocks (Exact folder: bloom-block) -->
       <a class="card" href="bloom-block/index.html" data-category="puzzle" data-name="bloom blocks block puzzle">
-        <div class="thumb thumb-blocks">🌸</div>
+        <div class="thumb thumb-blocks">
+          <img src="1000051954.png" alt="Bloom Blocks Thumbnail" />
+        </div>
         <div class="card-body">
           <div class="card-title">Bloom Blocks</div>
           <div class="card-meta">
@@ -344,7 +354,9 @@
 
       <!-- Tiny Farm (Exact folder: tiny-farm) -->
       <a class="card" href="tiny-farm/index.html" data-category="farm" data-name="tiny farm farming casual">
-        <div class="thumb thumb-farm">🌾</div>
+        <div class="thumb thumb-farm">
+          <img src="1000051953.png" alt="Tiny Farm Thumbnail" />
+        </div>
         <div class="card-body">
           <div class="card-title">Tiny Farm</div>
           <div class="card-meta">
@@ -397,6 +409,20 @@
       if (el) el.classList.add('active');
       applyFilters();
     }
+
+    // Right-click disable
+    document.addEventListener('contextmenu', e => e.preventDefault());
+
+    // Inspect Element / View Source shortcuts disable
+    document.addEventListener('keydown', e => {
+      if (
+        e.key === 'F12' ||
+        (e.ctrlKey && e.shiftKey && ['I', 'J', 'C'].includes(e.key.toUpperCase())) ||
+        (e.ctrlKey && e.key.toUpperCase() === 'U')
+      ) {
+        e.preventDefault();
+      }
+    });
   </script>
 </body>
 </html>
